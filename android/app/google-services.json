@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "601774839150",
+    "project_id": "my-dear-attender-app",
+    "storage_bucket": "my-dear-attender-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:601774839150:android:6464fc436275afd1f01d7f",
+        "android_client_info": {
+          "package_name": "com.mydearattender.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjmwRILvuXMqutM4eyu77mLrZEozy3HFk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
