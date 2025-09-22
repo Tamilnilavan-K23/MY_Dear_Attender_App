@@ -290,8 +290,8 @@ service cloud.firestore {
 
 ## 📞 Support & Contact
 
-- **Email**: support@mydearattender.com
-- **Phone**: +91-9876543210 (Emergency: 24/7)
+- **Email**: tamilnilavan@student.tce.edu
+- **Phone**: +91-8925775915 (Emergency: 24/7)
 - **Website**: www.mydearattender.com
 
 ## 📄 License
