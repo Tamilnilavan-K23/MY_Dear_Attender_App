@@ -108,17 +108,10 @@ class HomeProvider extends ChangeNotifier {
       _setLoading(true);
       _setError(null);
 
-      final querySnapshot = await _firebaseService.firestore
-          .collection('attenders')
-          .where('verification_status', isEqualTo: 'verified')
-          .where('is_available', isEqualTo: true)
-          .orderBy('rating', descending: true)
-          .limit(5)
-          .get();
-
-      _featuredAttenders = querySnapshot.docs
-          .map((doc) => AttenderModel.fromFirestore(doc))
-          .toList();
+      // For hackathon demo, use mock data instead of Firebase
+      await Future.delayed(const Duration(milliseconds: 500)); // Simulate network delay
+      
+      _featuredAttenders = _getMockAttenders();
 
       notifyListeners();
     } catch (e) {
@@ -127,6 +120,127 @@ class HomeProvider extends ChangeNotifier {
     } finally {
       _setLoading(false);
     }
+  }
+
+  // Mock attenders data for hackathon demo
+  List<AttenderModel> _getMockAttenders() {
+    return [
+      AttenderModel(
+        id: 'att_001',
+        name: 'Priya Sharma',
+        email: 'priya.sharma@example.com',
+        phone: '+91 98765 43210',
+        age: 28,
+        address: 'Anna Nagar, Chennai, Tamil Nadu',
+        skills: ['Hospital Care', 'Elderly Care', 'Post-Surgery Care'],
+        services: ['attender'],
+        verificationStatus: 'verified',
+        rating: 4.9,
+        totalRatings: 127,
+        profileImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150',
+        hourlyRate: 200.0,
+        halfDayRate: 800.0,
+        fullDayRate: 1500.0,
+        isAvailable: true,
+        availableDays: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'],
+        availableTimeStart: '08:00',
+        availableTimeEnd: '20:00',
+        createdAt: DateTime.now().subtract(const Duration(days: 150)),
+        updatedAt: DateTime.now(),
+      ),
+      AttenderModel(
+        id: 'att_002',
+        name: 'Rajesh Kumar',
+        email: 'rajesh.kumar@example.com',
+        phone: '+91 87654 32109',
+        age: 35,
+        address: 'Connaught Place, Delhi, India',
+        skills: ['ICU Care', 'Rehabilitation', 'Chronic Care'],
+        services: ['attender'],
+        verificationStatus: 'verified',
+        rating: 4.8,
+        totalRatings: 89,
+        profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
+        hourlyRate: 220.0,
+        halfDayRate: 880.0,
+        fullDayRate: 1650.0,
+        isAvailable: true,
+        availableDays: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'],
+        availableTimeStart: '06:00',
+        availableTimeEnd: '22:00',
+        createdAt: DateTime.now().subtract(const Duration(days: 200)),
+        updatedAt: DateTime.now(),
+      ),
+      AttenderModel(
+        id: 'att_003',
+        name: 'Meera Nair',
+        email: 'meera.nair@example.com',
+        phone: '+91 76543 21098',
+        age: 26,
+        address: 'Marine Drive, Kochi, Kerala',
+        skills: ['Hair Styling', 'Elderly Care', 'Personal Care'],
+        services: ['hairstyling', 'attender'],
+        verificationStatus: 'verified',
+        rating: 4.7,
+        totalRatings: 156,
+        profileImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150',
+        hourlyRate: 180.0,
+        halfDayRate: 720.0,
+        fullDayRate: 1350.0,
+        isAvailable: true,
+        availableDays: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'],
+        availableTimeStart: '09:00',
+        availableTimeEnd: '19:00',
+        createdAt: DateTime.now().subtract(const Duration(days: 120)),
+        updatedAt: DateTime.now(),
+      ),
+      AttenderModel(
+        id: 'att_004',
+        name: 'Anita Reddy',
+        email: 'anita.reddy@example.com',
+        phone: '+91 65432 10987',
+        age: 32,
+        address: 'Banjara Hills, Hyderabad, Telangana',
+        skills: ['Child Care', 'Infant Care', 'Patient Care'],
+        services: ['babysitting', 'attender'],
+        verificationStatus: 'verified',
+        rating: 5.0,
+        totalRatings: 73,
+        profileImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150',
+        hourlyRate: 190.0,
+        halfDayRate: 760.0,
+        fullDayRate: 1425.0,
+        isAvailable: true,
+        availableDays: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'],
+        availableTimeStart: '07:00',
+        availableTimeEnd: '21:00',
+        createdAt: DateTime.now().subtract(const Duration(days: 180)),
+        updatedAt: DateTime.now(),
+      ),
+      AttenderModel(
+        id: 'att_005',
+        name: 'Lakshmi Devi',
+        email: 'lakshmi.devi@example.com',
+        phone: '+91 54321 09876',
+        age: 24,
+        address: 'Koramangala, Bangalore, Karnataka',
+        skills: ['Laundry Care', 'Home Care', 'Basic Medical Support'],
+        services: ['laundry', 'attender'],
+        verificationStatus: 'verified',
+        rating: 4.6,
+        totalRatings: 94,
+        profileImage: 'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=150',
+        hourlyRate: 150.0,
+        halfDayRate: 600.0,
+        fullDayRate: 1125.0,
+        isAvailable: true,
+        availableDays: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'],
+        availableTimeStart: '08:00',
+        availableTimeEnd: '18:00',
+        createdAt: DateTime.now().subtract(const Duration(days: 90)),
+        updatedAt: DateTime.now(),
+      ),
+    ];
   }
 
   // Get service by ID

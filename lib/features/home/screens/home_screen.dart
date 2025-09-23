@@ -10,6 +10,9 @@ import '../providers/home_provider.dart';
 import '../widgets/service_card.dart';
 import '../widgets/attender_card.dart';
 import '../widgets/home_header.dart';
+import '../../booking/screens/bookings_history_screen.dart';
+import '../../communication/screens/chat_list_screen.dart';
+import '../../profile/screens/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -34,10 +37,25 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: _currentIndex == 0 ? _buildHomeContent() : _buildOtherContent(),
+        child: _getSelectedScreen(),
       ),
       bottomNavigationBar: _buildBottomNavigationBar(),
     );
+  }
+
+  Widget _getSelectedScreen() {
+    switch (_currentIndex) {
+      case 0:
+        return _buildHomeContent();
+      case 1:
+        return const BookingsHistoryScreen();
+      case 2:
+        return const ChatListScreen();
+      case 3:
+        return const ProfileScreen();
+      default:
+        return _buildHomeContent();
+    }
   }
 
   Widget _buildHomeContent() {
@@ -215,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     crossAxisCount: 2,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: 1.1,
+                    childAspectRatio: 0.85,
                   ),
                   itemCount: homeProvider.secondaryServices.length,
                   itemBuilder: (context, index) {
@@ -332,28 +350,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildOtherContent() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.construction,
-            size: 64,
-            color: AppColors.grey,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            AppStrings.comingSoon,
-            style: GoogleFonts.poppins(
-              fontSize: 18,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   Widget _buildBottomNavigationBar() {
     return BottomNavigationBar(

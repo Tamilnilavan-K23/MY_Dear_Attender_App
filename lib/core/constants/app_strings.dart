@@ -6,7 +6,7 @@ class AppStrings {
   // Asset Paths
   static const String appLogo = 'assets/images/app_logo.png';
   static const String appLogoSmall = 'assets/images/app_logo_small.png';
-  static const String splashLogo = 'assets/images/my_dear_attender_logo.png';
+  static const String splashLogo = 'assets/images/splash_logo.jpg';
   
   // Authentication
   static const String welcomeBack = 'Welcome Back!';

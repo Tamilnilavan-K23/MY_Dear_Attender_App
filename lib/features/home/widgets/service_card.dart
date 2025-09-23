@@ -31,27 +31,27 @@ class ServiceCard extends StatelessWidget {
           ],
         ),
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
               // Service Icon
               Container(
-                width: 40,
-                height: 40,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
                   color: color.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
                   _getServiceIcon(service['icon']),
                   color: color,
-                  size: 20,
+                  size: 18,
                 ),
               ),
               
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               
               // Service Name
               Text(
@@ -65,20 +65,22 @@ class ServiceCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               
               // Service Description
-              Text(
-                service['description'],
-                style: GoogleFonts.poppins(
-                  fontSize: 10,
-                  color: AppColors.textSecondary,
+              Expanded(
+                child: Text(
+                  service['description'],
+                  style: GoogleFonts.poppins(
+                    fontSize: 10,
+                    color: AppColors.textSecondary,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
               ),
               
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
               
               // Price
               Row(
